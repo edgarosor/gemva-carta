@@ -93,6 +93,23 @@ html.gemva-intro-open { overflow: hidden; }
   .rail.filters{padding-bottom:.35rem}
   .team-background{object-position:62% 44%}
 }
+
+@media(max-width:950px){
+  html{scroll-padding-top:16rem}
+  #categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem}
+  #categories .pill{min-height:44px;font-size:clamp(.65rem,2.9vw,.84rem);font-weight:650;line-height:1.15;background:#28231d;color:#fff4df;border-color:#93816a}
+  #categories .pill[aria-pressed=true]{background:#e2c481;color:#18110a;border-color:#e2c481}
+  #categories .pill:first-child{grid-column:span 2}
+  #search{border-color:#93816a;color:#fff4df}
+  #search::placeholder{color:#d4c6b3}
+}
+@media(max-width:720px){
+  .hero{min-height:auto;grid-template-rows:auto auto auto;align-content:normal;--photo-edge:clamp(280px,86vw,440px)}
+  .team-background{height:var(--photo-edge);object-position:61% 53%}
+  .hero::after{height:auto;inset:0;background:linear-gradient(to bottom,#0d0d0dc7 0,transparent 95px,transparent calc(var(--photo-edge) - 48px),#0d0d0d var(--photo-edge))}
+  .hero-copy{align-self:auto;padding:calc(var(--photo-edge) - 4.1rem) 0 1.65rem}
+  .hero-copy h1{font-size:clamp(2.85rem,10vw,5.25rem)}
+}
 </style>
 </head>
 <body>
@@ -128,15 +145,11 @@ html.gemva-intro-open { overflow: hidden; }
   <button id="intro-skip" type="button" autofocus>Entrar en la carta <span aria-hidden="true">→</span></button>
 </dialog>
 <script>
-// The introduction plays on the first visit or on explicit replay.
+// Play the welcome animation on every page load.
 (() => {
   const intro = document.querySelector('#gemva-intro');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reduced.matches || typeof intro.showModal !== 'function') return;
-  const visitKey = 'gemva-luxury-intro-v4';
-  let seen = false;
-  try { seen = Boolean(sessionStorage.getItem(visitKey)); } catch {}
-
   const pen = document.querySelector('#intro-pen');
   let length = 0;
   const contours = [...intro.querySelectorAll('.intro-outline path')].map(path => {
@@ -185,7 +198,6 @@ html.gemva-intro-open { overflow: hidden; }
     pen.setAttribute('opacity','0');
     intro.showModal();
     document.documentElement.classList.add('gemva-intro-open');
-    try { sessionStorage.setItem(visitKey, 'seen'); } catch {}
     timeout = setTimeout(dismiss, 6550);
   
     const started = performance.now();
@@ -207,16 +219,7 @@ html.gemva-intro-open { overflow: hidden; }
     frame = requestAnimationFrame(draw);
   }
 
-  window.addEventListener('hashchange', () => {
-    if (location.hash === '#bienvenida') playIntro();
-  });
-  const enableReplay = () => {
-    const replay = document.querySelector('#replay-intro');
-    replay.hidden = false;
-    replay.addEventListener('click', playIntro);
-  };
-  document.addEventListener('DOMContentLoaded', enableReplay, {once:true});
-  if ((!seen && !location.hash) || location.hash === '#bienvenida') playIntro();
+  playIntro();
 })();
 </script>
 <a class="button gold skip" href="#carta">Saltar a la carta</a>
@@ -236,7 +239,7 @@ html.gemva-intro-open { overflow: hidden; }
     </div>
     
   </div>
-  <div class="hero-foot wrap"><a class="button" href="#nuestra-cocina">Nuestra cocina</a><a href="#alergenos">Información sobre alérgenos ↗</a><button type="button" class="button" id="replay-intro" hidden>Volver a ver la animación</button></div>
+  <div class="hero-foot wrap"><a class="button" href="#nuestra-cocina">Nuestra cocina</a><a href="#alergenos">Información sobre alérgenos ↗</a></div>
 </header>
 <div class="toolbar" id="toolbar">
   <nav class="wrap rail" id="categories" aria-label="Categorías"></nav>
