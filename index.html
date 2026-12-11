@@ -1152,7 +1152,7 @@ el("table-items").addEventListener("click",event=>{
 });
 el("notes").addEventListener("input",persist);
 el("open-table").addEventListener("click",()=>el("table").showModal());
-for (const dialog of document.querySelectorAll("dialog")){
+for (const dialog of document.querySelectorAll("#detail, #table")){
   dialog.querySelector("[data-close]").addEventListener("click",()=>dialog.close());
 }
 renderMenu();
