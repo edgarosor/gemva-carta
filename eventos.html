@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#130f0e">
+<title>Eventos · Menús de Navidad de GEMVA</title>
+<meta name="description" content="Los cuatro menús de Navidad de GEMVA, con postre y bebidas incluidos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#130f0e;--ink:#f8f0e3;--muted:#d0c0ae;--gold:#e7c792;--line:#ad8e5861;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#100c0b;color:var(--ink);font:1rem/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+.reveal-page{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#3b1a1c,#171110 37rem,var(--bg) 65rem);animation:open-circle .91s cubic-bezier(.22,.61,.36,1) both}
+@keyframes open-circle{from{clip-path:circle(0 at var(--x,50%) var(--y,34%))}to{clip-path:circle(150vmax at var(--x,50%) var(--y,34%))}}
+@media(prefers-reduced-motion:reduce){.reveal-page{animation:none}}
+.wrap{width:min(1040px,calc(100% - 2rem));margin-inline:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:.65rem;min-height:74px;border-bottom:1px solid var(--line)}
+.brand{font:700 1.5rem var(--serif);letter-spacing:.18em}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:4px;padding:.5rem .85rem;font-size:.83rem;font-weight:650}
+.button:hover{border-color:var(--gold)}
+.cta{background:var(--gold);color:#1c1310}
+.heading{text-align:center;padding:clamp(2.5rem,7vw,5rem) 0}
+.kicker{text-transform:uppercase;letter-spacing:.21em;font-weight:700;font-size:.75rem;color:var(--gold)}
+h1,h2,p{margin:0}
+h1{font:600 clamp(3.55rem,9vw,7.3rem)/.87 var(--serif);margin:.55rem 0 .85rem}
+.heading p:last-child{color:var(--muted)}
+.menus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding-bottom:3rem}
+.card{background:linear-gradient(140deg,#271b18,#1a1412);border:1px solid var(--line);padding:clamp(1.05rem,3vw,2rem);display:flex;flex-direction:column}
+.card-head{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:.65rem;margin-bottom:.6rem}
+h2{font:650 clamp(2.4rem,6vw,3.8rem)/1 var(--serif)}
+.price{white-space:nowrap;color:var(--gold);font-size:1.2rem;font-weight:700;text-align:right}
+.price small{display:block;color:var(--muted);font-size:.72rem;font-weight:500}
+h3{margin:.75rem 0 .35rem;font-size:.76rem;letter-spacing:.075em;text-transform:uppercase;color:#f0cea0}
+ul{padding:0 0 .65rem 1.04rem;margin:0;color:#efe2d3}
+li+li{margin-top:.2rem}
+.included{margin-top:auto;padding-top:.85rem;border-top:1px solid var(--line);color:var(--gold);font-size:.87rem;font-weight:650}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2.25rem}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer p{color:var(--muted);font-size:.88rem}
+@media(max-width:680px){.menus{grid-template-columns:1fr}.top{min-height:65px}.heading{padding:2.6rem 0}.card{padding:1.18rem}}
+</style>
+<script>
+try {
+  const origin = JSON.parse(sessionStorage.getItem("gemva-event-origin"));
+  sessionStorage.removeItem("gemva-event-origin");
+  if (Array.isArray(origin) && origin.length===2 && origin.every(Number.isFinite)) {
+    const pct = number => Math.max(0,Math.min(1,number))*100+"%";
+    document.documentElement.style.setProperty("--x",pct(origin[0]));
+    document.documentElement.style.setProperty("--y",pct(origin[1]));
+  }
+} catch {}
+</script>
+</head>
+<body>
+<div class="reveal-page">
+<header class="wrap top">
+  <a class="brand" href="./" aria-label="Volver a GEMVA">GEMVA</a>
+  <a class="button" href="./#carta">← Volver a la carta</a>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <p class="kicker">Eventos · GEMVA Restaurante</p>
+    <h1>Menús de Navidad</h1>
+    <p>Cuatro menús con postre y bebidas incluidos.</p>
+  </div>
+  <div class="menus">
+    <article class="card">
+      <div class="card-head"><h2>Menú 1</h2><p class="price">50 €<small>por persona</small></p></div>
+      <h3>Entradas a compartir</h3>
+      <ul><li>Pan de pueblo con alioli y sobrasada mallorquina con miel de caña</li><li>Ensalada de tomate RAF con ventresca de atún</li><li>Calamar nacional a la romana</li><li>Gambas en salsa diablo</li><li>Alcachofa confitada a la plancha con foie, huevo trufado y cebolla caramelizada</li></ul>
+      <h3>Platos al centro</h3><ul><li>Corvina</li><li>Entrecot</li></ul>
+      <p class="included">Postre y bebidas incluidos</p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Menú 2</h2><p class="price">45 €<small>por persona</small></p></div>
+      <h3>Entradas a compartir</h3>
+      <ul><li>Pan de pueblo con alioli y sobrasada mallorquina con miel de caña</li><li>Ensalada barco marinero, con salmón, langostino y aguacate</li><li>Crujiente de langostino con salsa agripicante</li><li>Croqueta de marisco</li><li>Carpaccio de queso parmesano con aceite de trufa blanca</li></ul>
+      <h3>Plato individual a elegir</h3><ul><li>Presa de cerdo ibérica</li><li>Bacalao en salsa de marisco con almejas y mejillones</li></ul>
+      <p class="included">Postre y bebidas incluidos</p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Menú 3</h2><p class="price">55 €<small>por persona</small></p></div>
+      <h3>Entradas a compartir</h3>
+      <ul><li>Pan de pueblo con alioli y sobrasada mallorquina con miel de caña</li><li>Ensalada de pimientos asados caramelizados con ventresca de atún</li><li>Patatas de pulpo</li><li>Tabla de quesos</li><li>Jamón ibérico</li></ul>
+      <h3>Plato individual a elegir</h3><ul><li>Rodaballo con cherry marinado en albahaca</li><li>Solomillo de vaca gallega</li></ul>
+      <p class="included">Postre y bebidas incluidos</p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Menú 4</h2><p class="price">40 €<small>por persona</small></p></div>
+      <h3>Entradas a compartir</h3>
+      <ul><li>Pan de pueblo con alioli y sobrasada mallorquina con miel de caña</li><li>Ensalada mixta</li><li>Berenjena en tempura</li><li>Tabla de quesos</li><li>Croquetas de jamón</li><li>Foie de pato francés con mermelada y tostadas</li></ul>
+      <h3>Plato individual a elegir</h3><ul><li>Lubina a la espalda con ajo y piñones</li><li>Solomillo de cerdo en salsa Stroganoff</li><li>Carrillada de cerdo en salsa de vino tinto y Pedro Ximénez</li></ul>
+      <p class="included">Postre y bebidas incluidos</p>
+    </article>
+  </div>
+</main>
+<footer><div class="wrap"><p>San Juan de los Terreros · Almería</p><a class="button cta" href="tel:+34620773605">Llamar para consultar</a></div></footer>
+</div>
+<script>
+if (location.protocol === "file:") {
+  for (const link of document.querySelectorAll(".top a")) link.href = "gemva-carta-lujo.html" + (link.hash || "");
+}
+</script>
+</body>
+</html>
