@@ -12,9 +12,22 @@
 <style>
 :root{color-scheme:dark;--bg:#130f0e;--ink:#f8f0e3;--muted:#d0c0ae;--gold:#e7c792;--line:#ad8e5861;--serif:"Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box}body{margin:0;background:#100c0b;color:var(--ink);font:1rem/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
-.reveal-page{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#3b1a1c,#171110 37rem,var(--bg) 65rem);animation:open-circle .91s cubic-bezier(.22,.61,.36,1) both}
-@keyframes open-circle{from{clip-path:circle(0 at var(--x,50%) var(--y,34%))}to{clip-path:circle(150vmax at var(--x,50%) var(--y,34%))}}
-@media(prefers-reduced-motion:reduce){.reveal-page{animation:none}}
+.reveal-page{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#3b1a1c,#171110 37rem,var(--bg) 65rem)}
+@property --opening{syntax:"<length>";inherits:false;initial-value:0px}
+.event-reveal{position:fixed;inset:0;z-index:10;pointer-events:none;background:#130f0e;visibility:hidden}
+@supports (mask-image:radial-gradient(circle,transparent 0,black 1px)){
+  .event-reveal{
+    mask-image:radial-gradient(circle at var(--x,50%) var(--y,34%),transparent var(--opening),#000 calc(var(--opening) + 1px));
+    animation:open-circle .74s cubic-bezier(.27,.58,.35,1) both;
+  }
+}
+@keyframes open-circle{
+  0%{--opening:0px;visibility:visible;opacity:1}
+  82%{opacity:1}
+  99%{visibility:visible}
+  100%{--opening:var(--reach,145vmax);visibility:hidden;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.event-reveal{display:none;animation:none}}
 .wrap{width:min(1040px,calc(100% - 2rem));margin-inline:auto}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -44,18 +57,27 @@ footer p{color:var(--muted);font-size:.88rem}
 @media(max-width:680px){.menus{grid-template-columns:1fr}.top{min-height:65px}.heading{padding:2.6rem 0}.card{padding:1.18rem}}
 </style>
 <script>
-try {
-  const origin = JSON.parse(sessionStorage.getItem("gemva-event-origin"));
-  sessionStorage.removeItem("gemva-event-origin");
-  if (Array.isArray(origin) && origin.length===2 && origin.every(Number.isFinite)) {
-    const pct = number => Math.max(0,Math.min(1,number))*100+"%";
-    document.documentElement.style.setProperty("--x",pct(origin[0]));
-    document.documentElement.style.setProperty("--y",pct(origin[1]));
-  }
-} catch {}
+{
+  let origin = [.5,.34];
+  try {
+    const saved = JSON.parse(sessionStorage.getItem("gemva-event-origin"));
+    sessionStorage.removeItem("gemva-event-origin");
+    if (Array.isArray(saved) && saved.length===2 && saved.every(Number.isFinite)) {
+      origin = saved.map(value=>Math.max(0,Math.min(1,value)));
+    }
+  } catch {}
+  const [x,y] = origin;
+  const root = document.documentElement.style;
+  root.setProperty("--x",x*100+"%");
+  root.setProperty("--y",y*100+"%");
+  root.setProperty("--reach",Math.ceil(Math.hypot(
+    Math.max(x,1-x)*window.innerWidth,Math.max(y,1-y)*window.innerHeight
+  )+4)+"px");
+}
 </script>
 </head>
 <body>
+<div class="event-reveal" aria-hidden="true"></div>
 <div class="reveal-page">
 <header class="wrap top">
   <a class="brand" href="./" aria-label="Volver a GEMVA">GEMVA</a>
