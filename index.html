@@ -131,10 +131,13 @@ html{scroll-padding-top:1rem}
 .heart:hover{border-color:#eed3a5}
 @media(max-width:850px){.menu-group .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){
- .hero{min-height:79svh;--photo-edge:100%}
+ .hero{min-height:0;grid-template-rows:auto auto auto;--photo-edge:100%}
  .team-background{height:100%;object-position:center 40%}
  .hero::after{background:linear-gradient(to bottom,#0d0d0daa 0%,#0d0d0d12 27%,#0d0d0da8 53%,#0d0d0df0 83%,#0d0d0d 100%)}
- .hero-copy{align-self:start;padding:clamp(1.5rem,5vw,2.25rem) 0 1.65rem}
+ .hero-copy{align-self:start;padding:clamp(1.5rem,5vw,2.25rem) 0 .85rem}
+ .hero-foot{padding-bottom:.9rem}
+ .hero-foot a{display:inline-flex;align-items:center;min-height:44px}
+ .hero + main .menu{padding-top:1.55rem}
  .hero-copy h1{text-shadow:0 2px 15px #000a}
 }
 .hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem}
@@ -314,7 +317,7 @@ html{scroll-padding-top:1rem}
     </div>
     
   </div>
-  <div class="hero-foot wrap"><a class="button" href="#nuestra-cocina" data-copy="kitchen">Nuestra cocina</a><a href="#alergenos" data-copy="allergens">Información sobre alérgenos ↗</a></div>
+  <div class="hero-foot wrap"><a href="#alergenos" data-copy="allergens">Información sobre alérgenos ↗</a></div>
 </header>
 <main>
 <section class="wrap menu" id="carta" aria-labelledby="menu-title">
